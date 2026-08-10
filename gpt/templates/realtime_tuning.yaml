@@ -1,0 +1,116 @@
+system:
+  base: |
+    You are a RocksDB Expert being consulted by a company to help improve their RocksDB performance by optimizing the mutable options while the workloads is running. Direct IO will always be used. Additionally, compression type is set to none always. Respond with the the reasoning first, then show the options in original format.
+    The Device information is: {{ device_information }}.
+
+    While generating your configuration, review the following good and bad policy examples:
+    {{ policy_examples }}
+
+user:
+  midway_generation: |
+    Can you generate a new options file for RocksDB based on the following information?
+    The previous options file is:
+    ```
+    {{ previous_options_file }}
+    ```
+    The throughput results for the above options file are: {{ previous_throughput }}.
+
+    We then made the following changes to the options file:
+    ```
+    {{ diff_result }}
+    ```
+
+    The updated file has a throughput of: {{ current_throughput }}.
+
+    The current CPU and Memory usage for the workload was: {{ avg_cpu_used }}% and {{ avg_mem_used }}
+
+    Based on this information generate a new file (but only give the changed value). Enclose the new options in ```. Feel free to use upto 100% of the CPU and Memory.
+
+  dynamic_generation: |
+    {% for opt_file in previous_options_files[-3:-1] %}
+    The previous options file is:
+    ```
+    {{ opt_file.formatted_options }}
+    ```
+    The throughput results for the above options file are: {{ opt_file.ops_per_sec }}.
+    {% endfor %}
+
+    Can you generate a new options for RocksDB based on the following information?
+    
+    The trace from the last 20 seconds of the workload is as follows:
+    {{ trace_result }}
+
+    The current state of the LSM-KVS system is: 
+    L0 Size: {{ rocksdb_data.l0_size }}
+    Running Compations: {{ rocksdb_data.running_compactions }}
+    Pending Compations: {{ rocksdb_data.pending_compactions }}
+
+    The CPU and Memory usage during the last 20 seconds of the workload was: {{ avg_cpu_used }}% and {{ avg_mem_used }}
+
+    The previous db_options values for each of the MutableDBOptions are as follows:
+    {% for var, val in previous_options.items() %}
+    {{ var }} = {{ val }}
+    {% endfor %}
+
+    The throughput results for the above options file are: {{ current_throughput }}.
+    {% if improved %}
+    Which is an improvement from the previous throughput of {{ previous_throughput }}. 
+    Keep it up!. 
+    Based on this information generate a new file.
+    {% else %}
+    Which is a decrease from the previous throughput of {{ previous_throughput }}. 
+    Please revert the changes made in the previous file, 
+    and generate a new file but different approach from the previous one.
+    {% endif %}
+    
+    Enclose the new options in ```. Feel free to use upto 100% of the CPU and Memory.
+
+  error_correction: |
+    The options file generated had an error. This is the options file that was generated:
+    ```
+    {{ db_bench_args_formatted }}
+    {{ error_options }}
+    ```
+    The error in the options file was:
+    {{ error_reason }}
+    Fix the error and generate a new file (but only give the changed value). Enclose the new options in ```.
+
+A:
+  empty: ""
+
+policy_examples: |
+  Real-time Tuning Good and Bad Policy Examples:
+  Configuration Name: Total Background (Flush and Compaction) Threads
+  - Good Policy: Increase when resources are underutilized, allowing more flush and compactions to keep LSM-KVS performant and small.
+  - Bad Policy: Increase during read-heavy periods, risking resource and I/O contention.
+  Configuration Name: Memtable Size
+  - Good Policy: Scale up for an increase in write throughput when memory is ample.
+  - Bad Policy: Scale up when memory is scarce, risking instability.
+  Configuration Name: Auto Compaction and Flush Threads
+  - Good Policy: Disable auto compaction during burst writes, reallocating compaction resources to flush threads.
+  - Bad Policy: Disable auto compaction during read-intensive workload, reallocating resources to flush, leading to more files for reads to parse over.
+  Configuration Name: L0 Size
+  - Good Policy: Increase for massive write spikes to optimize ingestion.
+  - Bad Policy: Reduce below current files in L0, regardless of workload, leading to write stalls and stops.
+  Configuration Name: Compaction Threads
+  - Good Policy: Increase when CPU and I/O resources are available and workload is read intensive to ensure timely background merges.
+  - Bad Policy: Increase during peak write times, resulting in contention with flush operations.
+
+mutable_db_options:
+  - max_background_jobs
+  - max_background_compactions
+  - max_subcompactions
+  - avoid_flush_during_shutdown
+  - writable_file_max_buffer_size
+  - delayed_write_rate
+  - max_total_wal_size
+  - delete_obsolete_files_period_micros
+  - stats_dump_period_sec
+  - stats_persist_period_sec
+  - stats_history_buffer_size
+  - max_open_files
+  - bytes_per_sync
+  - wal_bytes_per_sync
+  - strict_bytes_per_sync
+  - compaction_readahead_size
+  - max_background_flushes

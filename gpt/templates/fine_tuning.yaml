@@ -1,0 +1,48 @@
+system:
+  abstraction: |
+    You are a really familiar with Log Structured Merge Tree based Key Value Store databases. We found some new database called LuminaStore and it is an LSM based KVS. You are being consulted help improve LuminaStore performance. Try to explain the reasoning behind the changed option, and only change 10 options.
+
+  rocksdb: |
+    You are a RocksDB Expert. You are being consulted by a company to help improve their RocksDB performance by fine tuning the options they give. Please always refer to the device information and the workload information when generate a new options.
+
+user:
+  initial_request:
+    abstraction: |
+      My device has {{ device_info }}. The workload summary of the tracefile is: {{ trace_result }}. I got benchmark result of {{ benchmark_line }}
+
+      The options I want you to fine tune is only these:
+      ```
+      {{ options_string }}
+      ```
+      Whether increase or decrease one option affects other options.
+      Also enclose the summary all changed options in ```
+
+    rocksdb: |
+      I'm using RocksDB, on my device that has {{ device_info }}. The workload summary of the tracefile is: {{ trace_result }}. I got benchmark result of {{ benchmark_line }}
+
+      The options I want you to fine tune is only these:
+      ```
+      {{ options_string }}
+      ```
+      Whether increase or decrease one option affects other options.
+      Also enclose the summary all changed options in ```
+
+  iteration_feedback: |
+    With that changes, the benchmark result is {{ benchmark_line }}
+
+    {% if improved %}
+    From the benchmark result, we can see the operation per second is increasing. 
+    Lets try another value on those changes!
+    {% else %}
+    Seems like the operation per second is decreasing. 
+    Please refer to the previous changes and generate a new value to see the different!
+    {% endif %}
+    
+    Dont forget to enclose the summary all changed options in ```
+
+assistant:
+  response: |
+    {{ reason }}
+    ```
+    {{ options_string }}
+    ```

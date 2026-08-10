@@ -1,0 +1,151 @@
+{
+    "benchmarks": [
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 0,
+            "duration": 20,
+            "readwritepercent": 100
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 20,
+            "duration": 20,
+            "readwritepercent": 95
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 40,
+            "duration": 20,
+            "readwritepercent": 90
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 60,
+            "duration": 20,
+            "readwritepercent": 85
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 80,
+            "duration": 20,
+            "readwritepercent": 80
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 100,
+            "duration": 20,
+            "readwritepercent": 75
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 120,
+            "duration": 20,
+            "readwritepercent": 70
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 140,
+            "duration": 20,
+            "readwritepercent": 65
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 160,
+            "duration": 20,
+            "readwritepercent": 60
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 180,
+            "duration": 20,
+            "readwritepercent": 55
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 200,
+            "duration": 20,
+            "readwritepercent": 50
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 220,
+            "duration": 20,
+            "readwritepercent": 45
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 240,
+            "duration": 20,
+            "readwritepercent": 40
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 260,
+            "duration": 20,
+            "readwritepercent": 35
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 280,
+            "duration": 20,
+            "readwritepercent": 30
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 300,
+            "duration": 20,
+            "readwritepercent": 25
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 320,
+            "duration": 20,
+            "readwritepercent": 20
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 340,
+            "duration": 20,
+            "readwritepercent": 15
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 360,
+            "duration": 20,
+            "readwritepercent": 10
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 380,
+            "duration": 20,
+            "readwritepercent": 5
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 270000,
+            "start_time": 400,
+            "duration": 20,
+            "readwritepercent": 0
+        }
+    ]
+}

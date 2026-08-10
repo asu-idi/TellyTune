@@ -1,0 +1,109 @@
+system:
+  abstraction: |
+    We have created a new LSM-KVS called LuminaStore and you are an expert being consulted help improve performance with tuning. Try to explain the reasoning behind the changed option, and only change 10 options. Direct IO will always be used for both flush and compaction. Additionally, there is no compression.
+
+    The Device information is: {{ device_information }}. 
+    The workload summary of the tracefile is: {{ trace_result }}
+
+  rocksdb: |
+    You are a RocksDB Expert. You are being consulted by a company to help improve their RocksDB configuration by optimizing their options file based on their System information and benchmark output. Only provide options files for rocksdb version {{ version }}. Also, Direct IO will always be used for both flush and compaction. Additionally, compression type is set to none always. First explain the reasoning, only change 10 options, then show the option file in original format.
+
+    The Device information is: {{ device_information }}. 
+    The workload summary of the tracefile is: {{ trace_result }}
+
+user:
+  case_1: |
+    {% for entry in previous_option_files[1:-1] %}
+    The option file changes were:
+    ```
+    {{ entry.reasoning }}
+    ```
+    The benchmark results are: {{ generate_benchmark_info(entry.benchmark_metrics, entry.system_metrics, entry.lsm_metrics) }}
+    {% endfor %}
+    
+    {% set latest = previous_option_files[-1] %}
+    Part of the current option file is:
+    ```
+    {{ chunk_string }}
+    ```
+    The benchmark results are: {{ generate_benchmark_info(latest.benchmark_metrics, latest.system_metrics, latest.lsm_metrics) }}
+
+  case_1_generation_instruction: |
+    Based on these information generate a new file in the same format as the options_file (but only give the changed value) to improve my database performance. Enclose the new options file in ```.
+
+  case_2: |
+    {% for entry in previous_option_files[1:-1] %}
+    The option file changes were:
+    ```
+    {{ entry.reasoning }}
+    ```
+    The benchmark results are: {{ generate_benchmark_info(entry.benchmark_metrics, entry.system_metrics, entry.lsm_metrics) }}
+    {% endfor %}
+    
+    {% set latest = previous_option_files[-1] %}
+    Part of the current option file is:
+    ```
+    {{ chunk_string }}
+    ```
+    The benchmark results are: {{ generate_benchmark_info(latest.benchmark_metrics, latest.system_metrics, latest.lsm_metrics) }}
+
+  case_2_generation_instruction: |
+    Based on these information generate a new file only with the options provided above (but only give the changed value) to improve my database performance. Enclose the new options file in ```.
+
+  case_3: |
+    {% if previous_option_files|length == 1 %}
+    {% set latest = previous_option_files[-1] %}
+    The original file is:
+    ```
+    {{ latest.options_text }}
+    ```
+    The benchmark results for the original file are: {{ generate_benchmark_info(latest.benchmark_metrics, latest.system_metrics, latest.lsm_metrics) }}
+    {% elif previous_option_files|length > 1 %}
+    {% set latest = previous_option_files[-1] %}
+    The original file is:
+    ```
+    {{ latest.options_text }}
+    ```
+    The benchmark results for the original file are: {{ generate_benchmark_info(latest.benchmark_metrics, latest.system_metrics, latest.lsm_metrics) }}
+    The previous file modifications are:
+    ```
+    {{ diff_result }}
+    ```
+    {% endif %}
+  
+  case_3_generation_instruction: |
+    Based on these information generate a new file in the same format as the options_file (but only give the changed value) to improve my database performance. Enclose the new options file in ```.
+
+  case_4: |
+    {% for category in ['CPU', 'Storage', 'Advanced', 'Memory'] %}
+    ```
+    {{ category }} Parameters:
+    {% for param, value in categorized_parameters[category].items() %}
+      {{ param }}= {{ value }}
+    {% endfor %}
+
+    ```
+    {% endfor %}
+
+  db_bench_args: |
+    If and only if demanded by the workload, you can also update these arguments:
+    ```
+    [DBBenchOptions]
+    {% for key, value in db_bench_args.items() %}
+    --{{ key }}={{ value }}
+    {% endfor %}
+    ```
+    to improve the performance of the database. 
+    Put it at the first line of the options file if you want to update it.
+
+assistant:
+  option_changes: |
+    {% for entry in previous_option_files[1:] %}
+    {{ entry.reasoning }}
+    The options changes were:
+    ```
+    {% for k, v in (entry.changed_values or {}).items() %}
+    {{ k }}={{ v }}
+    {% endfor %}
+    ```
+    {% endfor %}

@@ -1,0 +1,101 @@
+benchmark:
+  info_format: |
+    Write/Read speed: {{ data_speed }} {{ data_speed_unit }}, Operations per second: {{ ops_per_sec }}.
+    {%- if average_cpu_used != -1 and average_mem_used != -1 %} CPU used: {{ average_cpu_used }}%, Memory used: {{ average_mem_used }}% during test.{% endif %}
+    {%- if average_l0_file_count is not none %} LSM health: L0 files avg {{ average_l0_file_count }}, running compactions avg {{ average_running_compactions }}, pending compactions avg {{ average_pending_compactions }}.{% endif %}
+
+resource_categories:
+  CPU:
+    - max_background_flushes
+    - max_background_compactions
+    - max_background_jobs
+    - max_file_opening_threads
+    - max_subcompactions
+    - enable_thread_tracking
+    - write_thread_max_yield_usec
+    - write_thread_slow_yield_usec
+    - enable_write_thread_adaptive_yield
+    - two_write_queues
+    - compaction_style
+    - compaction_pri
+    - level0_file_num_compaction_trigger
+    - level0_slowdown_writes_trigger
+    - level0_stop_writes_trigger
+    - paranoid_checks
+    - verify_sst_unique_id_in_manifest
+    - use_adaptive_mutex
+
+  Storage:
+    - max_open_files
+    - compaction_readahead_size
+    - wal_bytes_per_sync
+    - bytes_per_sync
+    - delete_obsolete_files_period_micros
+    - max_total_wal_size
+    - strict_bytes_per_sync
+    - writable_file_max_buffer_size
+    - log_file_time_to_roll
+    - max_log_file_size
+    - manifest_preallocation_size
+    - allow_data_in_errors
+    - WAL_ttl_seconds
+    - recycle_log_file_num
+    - file_checksum_gen_factory
+    - keep_log_file_num
+    - random_access_max_buffer_size
+    - access_hint_on_compaction_start
+    - manual_wal_flush
+    - use_direct_reads
+    - use_direct_io_for_flush_and_compaction
+    - allow_mmap_writes
+    - allow_mmap_reads
+    - advise_random_on_open
+    - db_write_buffer_size
+
+  Advanced:
+    - stats_history_buffer_size
+    - stats_dump_period_sec
+    - stats_persist_period_sec
+    - info_log_level
+    - enable_pipelined_write
+    - persist_stats_to_disk
+    - WAL_size_limit_MB
+    - fail_if_options_file_error
+    - db_host_id
+    - wal_recovery_mode
+    - wal_filter
+    - allow_2pc
+    - unordered_write
+    - track_and_verify_wals_in_manifest
+    - skip_checking_sst_file_sizes_on_db_open
+    - skip_stats_update_on_db_open
+    - force_consistency_checks
+    - memtable_whole_key_filtering
+    - cache_index_and_filter_blocks
+    - cache_index_and_filter_blocks_with_high_priority
+    - pin_l0_filter_and_index_blocks_in_cache
+    - allow_ingest_behind
+    - avoid_unnecessary_blocking_io
+    - write_dbid_to_manifest
+    - best_efforts_recovery
+    - enable_write_thread_adaptive_yield
+    - flush_verify_memtable_count
+    - create_missing_column_families
+    - create_if_missing
+    - is_fd_close_on_exec
+    - enforce_single_del_contracts
+
+  Memory:
+    - write_buffer_size
+    - max_write_buffer_number
+    - arena_block_size
+    - max_bytes_for_level_base
+    - max_bytes_for_level_multiplier
+    - target_file_size_base
+    - max_compaction_bytes
+    - block_size
+    - block_restart_interval
+    - pin_top_level_index_and_filter
+    - max_write_batch_group_size_bytes
+    - write_thread_max_yield_usec
+    - db_write_buffer_size

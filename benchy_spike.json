@@ -1,0 +1,24 @@
+{
+    "benchmarks": [
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 100000,
+            "start_time": 0,
+            "duration": 150,
+            "readwritepercent": 80
+        },
+        {
+            "benchmark": "fillrandom",
+            "throughput": 370000,
+            "start_time": 150,
+            "duration": 10
+        },
+        {
+            "benchmark": "readrandomwriterandom",
+            "throughput": 100000,
+            "start_time": 160,
+            "duration": 140,
+            "readwritepercent": 80
+        }
+    ]
+}
